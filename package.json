@@ -7,6 +7,7 @@
   "license": "MIT",
   "scripts": {
     "build:renderer": "webpack --config webpack.renderer.config.js",
+    "build:web": "webpack --config webpack.renderer.config.js --mode production",
     "start": "npm run build:renderer && electron .",
     "dev": "webpack serve --config webpack.renderer.config.js",
     "dev:electron": "concurrently \"npm run dev\" \"wait-on http://localhost:8080 && electron .\"",
@@ -14,7 +15,8 @@
     "dist": "npm run build:renderer && electron-builder",
     "dist:mac": "npm run build:renderer && electron-builder --mac",
     "dist:win": "npm run build:renderer && electron-builder --win",
-    "dist:linux": "npm run build:renderer && electron-builder --linux"
+    "dist:linux": "npm run build:renderer && electron-builder --linux",
+    "deploy": "npm run build:web && cp -r public/enemy dist/"
   },
   "build": {
     "appId": "com.junchen.towerdefense",
